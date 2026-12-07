@@ -49,7 +49,7 @@ New-word counts are cumulative targets, to be tuned while writing each stage. Wo
 Each day has three parts, and the day is complete when the exercise set is finished, not when a timer ends:
 
 1. **Lesson notes (1-2 pages, read first):** today's goal, the new words with meanings and example sentences, and one grammar rule with examples. Authored per day.
-2. **Exercise set (fixed per day):** the blocks below. 90 minutes is a target, not a limit. A fast learner may finish in about 40 minutes and a slow one in about 120; both are normal. The app shows progress (lesson N of 7) and never locks or cuts off the day. A lesson passes at 80% correct; wrong items are re-queued once (shared behavior below).
+2. **Exercise set (fixed per day):** the blocks below. 90 minutes is a target, not a limit. A fast learner may finish in about 40 minutes and a slow one in about 120; both are normal. The app shows progress (lesson N of 7) and never locks or cuts off the day. A lesson passes at 80% correct; wrong items are re-queued once (shared behavior below). Under 80%, the score card shows the score and offers "Try again" or "Continue"; the day is never locked.
 3. **Review notes (1-2 pages, shown after the exercises):** generated from the day's data, not authored: today's words, today's grammar rule, the learner's wrong answers with the correct forms, and three example sentences. Saved so the learner can reread them.
 
 ### Daily session: exercise blocks mapped to lessons (about 78 exercises, about 90 minutes target)
@@ -74,8 +74,8 @@ Shared behavior for every exercise: the learner answers, taps Check, sees green 
 |---|---|---|---|
 | Matching (Exercise_Matching) | Word to meaning | pairs[] | Tap a pair; matched pairs lock |
 | Multiple Choice (01, 02, 03, 05) | Meaning, fill-in-the-blank, listen-and-pick, picture | prompt, options[], answer, optional audio, optional passage | Passage field enables the Reading block |
-| Tap (01, 02) | Build a sentence from word tiles | tiles[], correct order | Used for Writing practice too |
-| Typing (Exercise_Typing) | Type what you hear or translate | prompt, accepted answers[] | Case and punctuation ignored |
+| Tap (01, 02) | Build a sentence from word tiles | prompt (required, written), tiles[], correct order, optional audio | Used for Writing practice too |
+| Typing (Exercise_Typing) | Type what you hear or translate | prompt (required, written), accepted answers[], optional audio | Case and punctuation ignored |
 | Speaking (01-04) | Repeat a sentence, answer a question | target text, recognized text, match % | Rough match only; see defaults |
 | Model-answer card (new) | Writing self-check | prompt, model answer | Learner writes in the Typing box, sees the model answer, taps "close" or "not yet" |
 

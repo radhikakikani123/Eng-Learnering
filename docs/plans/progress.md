@@ -11,13 +11,18 @@ New chat: read this file, then the three docs it builds on
 - On any conflict between the docs, ask. (Already settled: Stage 1 teaches 180
   words, not 210.)
 - Phase 3: show the 30 words before continuing.
+- Phase 4: before building the screen, add the design fonts (Space Grotesk for
+  headings, Inter for body) with their licence files.
+- After a phase that changes the app, install it (`./gradlew :app:installDebug`).
+  Do not open the app or take screenshots: the owner checks and reports.
+- Device tests remove the app when they finish, so run them before installing.
 - Kotlin + Compose. `shared` is pure Kotlin. White theme, indigo #3348E0; green
   and red only for correct and wrong. Original art and sounds. No timer.
 - Write tests with the code. Pin dependency versions.
 
 ## Phases
-- [x] 1. Skeleton (builds; launch NOT yet seen on a phone or emulator)
-- [ ] 2. Content model and validator, one failing test per rule
+- [x] 1. Skeleton (device test and launch verified on the owner's phone)
+- [x] 2. Content model and validator, one failing test per rule
 - [ ] 3. Day 1 JSON (30 words, 7 lessons, about 78 exercises)
 - [ ] 4. Multiple Choice screen playing Day 1 lesson 1
 - [ ] 5. Lesson runner, answer checker, Matching, Tap, Typing
@@ -34,9 +39,15 @@ above. Build it no later than the first writing skill block.
 
 With a phone connected (USB debugging on):
 
-    ./gradlew :app:installDebug :app:connectedDebugAndroidTest
+    ./gradlew :app:connectedDebugAndroidTest
+    ./gradlew :app:installDebug
 
 APK: `app/build/outputs/apk/debug/app-debug.apk`
+
+## Content
+- One file per day: `app/src/main/assets/course/day01.json` ... (none yet).
+- Types and rules: `shared/src/main/kotlin/com/englearn/shared/content/`.
+- `./gradlew :shared:validateContent` checks the files. Every app build runs it.
 
 ## This machine
 - SDK: `/opt/homebrew/share/android-commandlinetools` (set in `local.properties`,
@@ -46,9 +57,13 @@ APK: `app/build/outputs/apk/debug/app-debug.apk`
 - Compose BOM is 2026.09.00. 2026.12.00 needs platform 37.1 or later.
 - Only lint warning: targetSdk 36 is not the newest.
 
+## Answered by the owner (2026-12-07, applied to the docs)
+1. Typing and Tap have a required written prompt and optional audio.
+2. A lesson under 80% shows the score and offers "Try again" or "Continue".
+   The day is never locked.
+3. Mistake pile: a Multiple Choice miss returns as Typing; a Typing miss
+   returns as Typing again.
+
 ## Open questions for the owner
-1. Typing and Tap: the design gives Typing a `prompt`, the plan gives only
-   `audioText`. (Needed for phase 2.)
-2. What happens when a lesson scores under 80%? Not stated. (Phase 5.)
-3. Mistake pile: the plan sends a Typing miss to Tap, but the CEO plan says
-   "harder" and Tap is easier than Typing. (Phase 8.)
+1. Mistake pile: how does a word missed in Matching, Tap or Speaking return?
+   (Phase 8.)

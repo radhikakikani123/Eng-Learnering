@@ -27,20 +27,21 @@ Not in this plan: accounts, backend, payments, iOS, Days 8-45 content, spaced-re
 
 ```
 Course  -> Day[1..45]
-Day     -> id, stage, type (CONTENT | REVIEW | RECALL_TEST_DAY?), lessonNotes[], lessons[7], reviewTemplate
-Word    -> id (stable, never reused), text, meaning, example, audioText
+Day     -> day, notes (goal, grammar rule), words[], lessons[]   // review day follows from the number
+                                                          // review notes are generated, so no template
+Word    -> id (stable, never reused), text, meaning, example, audioText, hint_native?
 Lesson  -> id, block (WARMUP | NEW | PRACTICE | SKILL | QUIZ), exercises[]
 Exercise (sealed):
   MultipleChoice(prompt, options[], answerIndex, audioText?, passage?)
   Matching(pairs[])
-  Tap(audioText, tiles[], correctOrder[])
-  Typing(audioText, acceptedAnswers[])
+  Tap(prompt, tiles[], correctOrder[], audioText?)
+  Typing(prompt, acceptedAnswers[], audioText?)
   Speaking(targetText)
   ModelAnswerCard(prompt, modelAnswer)   // writing self-check
-  Every exercise carries wordIds[] so mistakes map back to words.
+  Every exercise carries id and wordIds[] (may be empty) so mistakes map back to words.
 ```
 
-Rules the model enforces (and the validator checks): unique IDs; MultipleChoice has exactly one correct option; Tap tiles contain the correct order; Typing has at least one accepted answer; every wordId exists; each content day has 30 new words and 7 lessons; Day 7 (and 14, 21, 28, 35, 42) has no new words.
+Rules the model enforces (and the validator checks): unique IDs; MultipleChoice has exactly one correct option; Tap and Typing have a written prompt (audio is optional); Tap tiles contain the correct order; Typing has at least one accepted answer; every wordId is a word taught on that day or earlier; each content day has 30 new words and 7 lessons; Day 7 (and 14, 21, 28, 35, 42) has no new words.
 
 ## 4. Storage model (Room)
 
@@ -64,9 +65,10 @@ NOT_STARTED -> NOTES -> EXERCISES(lessonIndex) -> REVIEW_NOTES -> DONE
 ## 6. Lesson runner rules (shared module)
 
 - A lesson passes at 80% correct. Wrong items re-queue once at the end of the lesson.
+- Under 80%: show the score and offer "Try again" or "Continue". Never lock the day.
 - Answer checker: case-insensitive, trims spaces, ignores final punctuation, accepts every string in `acceptedAnswers`, treats "I am" and "I'm" as equal where listed.
 - Speaking: word-level match, pass at 80%; "I said it" self-rate fallback always available.
-- Mistake pile: for each wrong word, the next days include it in a harder format (Multiple Choice miss -> Typing; Typing miss -> Tap). Selector is a pure function of `word_progress`, so it is unit-tested.
+- Mistake pile: for each wrong word, the next days include it as Typing (Multiple Choice miss -> Typing; Typing miss -> Typing again). Selector is a pure function of `word_progress`, so it is unit-tested.
 - Warm-up (block 1): previous day's 30 words plus yesterday's wrong words, 12 exercises.
 
 ## 7. Milestones

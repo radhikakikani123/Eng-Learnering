@@ -31,6 +31,11 @@ android {
     }
 }
 
+// No app is built from broken content.
+tasks.named("preBuild") {
+    dependsOn(":shared:validateContent")
+}
+
 dependencies {
     implementation(project(":shared"))
     implementation(platform(libs.compose.bom))
