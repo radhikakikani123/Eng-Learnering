@@ -24,9 +24,11 @@ New chat: read this file, then the three docs it builds on
 - [x] 1. Skeleton (device test and launch verified on the owner's phone)
 - [x] 2. Content model and validator, one failing test per rule
 - [x] 3. Day 1 JSON (30 words, 7 lessons, 78 exercises; words approved)
-- [ ] 4. Multiple Choice screen playing Day 1 lesson 1. Lesson 1 is all
-      listen-and-pick, so this phase needs text-to-speech too.
-- [ ] 5. Lesson runner, answer checker, Matching, Tap, Typing
+- [x] 4. Fonts, Multiple Choice screen and text-to-speech playing Day 1 lesson 1
+      (the owner has not yet checked sound and look on the phone)
+- [ ] 5. Lesson runner, answer checker, Matching, Tap, Typing. The runner
+      replaces the stepping in `ChoiceLessonViewModel` and adds the re-queue
+      and the 80% "Try again / Continue" choice.
 - [ ] 6. Speaking with "I said it" fallback
 - [ ] 7. Room, day screen, lesson notes, review notes, resume after kill
 - [ ] 8. Days 2-7 (Day 7 review only), mistake pile, Day 2 recall test
@@ -34,6 +36,11 @@ New chat: read this file, then the three docs it builds on
 
 The Model-answer card (writing self-check) is in the design but in no phase
 above. Build it no later than the first writing skill block.
+
+## Screens
+Approved designs: the owner's "English Course App — Screens" design artifact
+(https://claude.ai/artifact/94PZceEBHjEjSerEehjGhE), one file per screen.
+Colours are in `ui/theme/Theme.kt`, shared parts in `ui/components/`.
 
 ## Build
     ./gradlew :shared:test :app:testDebugUnitTest :app:assembleDebug :app:lintDebug

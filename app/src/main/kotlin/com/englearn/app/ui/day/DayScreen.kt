@@ -10,11 +10,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.englearn.app.ui.components.PrimaryButton
 import com.englearn.shared.CourseInfo
 
-/** Empty day screen. Lessons and notes arrive in later phases. */
+/** Placeholder day screen: only lesson 1 can be started. */
 @Composable
-fun DayScreen(day: Int) {
+fun DayScreen(day: Int, onStartLesson: () -> Unit) {
     Scaffold { insets ->
         Column(
             modifier = Modifier
@@ -29,10 +30,11 @@ fun DayScreen(day: Int) {
                 color = MaterialTheme.colorScheme.primary,
             )
             Text(
-                text = "Lessons are not added yet.",
+                text = "Only lesson 1 can be played so far.",
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            PrimaryButton("Start lesson 1", onClick = onStartLesson)
         }
     }
 }
