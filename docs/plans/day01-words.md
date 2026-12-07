@@ -1,4 +1,4 @@
-# Day 1 words (draft, waiting for the owner's approval)
+# Day 1 words (approved by the owner, 2026-12-07)
 
 Goal: greet someone and introduce yourself. Grammar rule: I am, you are, he/she is.
 
@@ -10,8 +10,8 @@ Goal: greet someone and introduce yourself. Grammar rule: I am, you are, he/she 
 | 2 | hi | a short, friendly hello | Hi, Riya! |
 | 3 | goodbye | a word you say when you leave | Goodbye, my friend. |
 | 4 | good morning | hello, before 12 o'clock | Good morning, teacher. |
-| 5 | good afternoon | hello, after 12 o'clock | Good afternoon, Sam. |
-| 6 | good evening | hello, at the end of the day | Good evening, my friend. |
+| 5 | he | a man or boy | He is my teacher. |
+| 6 | she | a woman or girl | She is my friend. |
 | 7 | good night | goodbye at night, or before sleep | Good night, Riya. |
 
 ## Polite words
@@ -32,7 +32,7 @@ Goal: greet someone and introduce yourself. Grammar rule: I am, you are, he/she 
 | 14 | you | the person you talk to | You are my friend. |
 | 15 | am | goes with I | I am a student. |
 | 16 | are | goes with you | You are a teacher. |
-| 17 | is | goes with he, she, it and names | Sam is my friend. |
+| 17 | is | goes with he, she and names | Sam is my friend. |
 | 18 | my | belongs to me | My teacher is nice. |
 | 19 | your | belongs to you | Is your name Riya? |
 | 20 | name | the word people call you | My name is Sam. |

@@ -23,8 +23,9 @@ New chat: read this file, then the three docs it builds on
 ## Phases
 - [x] 1. Skeleton (device test and launch verified on the owner's phone)
 - [x] 2. Content model and validator, one failing test per rule
-- [ ] 3. Day 1 JSON (30 words, 7 lessons, about 78 exercises)
-- [ ] 4. Multiple Choice screen playing Day 1 lesson 1
+- [x] 3. Day 1 JSON (30 words, 7 lessons, 78 exercises; words approved)
+- [ ] 4. Multiple Choice screen playing Day 1 lesson 1. Lesson 1 is all
+      listen-and-pick, so this phase needs text-to-speech too.
 - [ ] 5. Lesson runner, answer checker, Matching, Tap, Typing
 - [ ] 6. Speaking with "I said it" fallback
 - [ ] 7. Room, day screen, lesson notes, review notes, resume after kill
@@ -45,7 +46,8 @@ With a phone connected (USB debugging on):
 APK: `app/build/outputs/apk/debug/app-debug.apk`
 
 ## Content
-- One file per day: `app/src/main/assets/course/day01.json` ... (none yet).
+- One file per day: `app/src/main/assets/course/day01.json` ... (Day 1 written).
+- In Matching exercises, `wordIds` are in the same order as `pairs`.
 - Types and rules: `shared/src/main/kotlin/com/englearn/shared/content/`.
 - `./gradlew :shared:validateContent` checks the files. Every app build runs it.
 
@@ -65,5 +67,5 @@ APK: `app/build/outputs/apk/debug/app-debug.apk`
    Typing; a Speaking miss returns as Speaking again.
 
 ## Open questions for the owner
-1. Phase 3: approve the 30 words in `docs/plans/day01-words.md` before the
-   Day 1 JSON is written.
+1. Typing punctuation: the design says "case and punctuation ignored", the plan
+   says only final punctuation is ignored. (Needed for phase 5.)

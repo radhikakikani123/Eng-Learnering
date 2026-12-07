@@ -1,0 +1,143 @@
+{
+  "day": 1,
+  "notes": {
+    "goal": "Greet someone and introduce yourself.",
+    "grammar": {
+      "title": "am, is, are",
+      "explanation": "Use \"am\" with I. Use \"are\" with you. Use \"is\" with he, she and one name. Add \"not\" to say no. Short forms: I'm, you're, he's, she's.",
+      "examples": [
+        "I am a student.",
+        "You are my friend.",
+        "He is my teacher.",
+        "She is from India.",
+        "I am not a teacher."
+      ]
+    }
+  },
+  "words": [
+    {"id": "w-hello", "text": "hello", "meaning": "a word you say when you meet someone", "example": "Hello, I am Sam.", "audioText": "hello"},
+    {"id": "w-hi", "text": "hi", "meaning": "a short, friendly hello", "example": "Hi, Riya!", "audioText": "hi"},
+    {"id": "w-goodbye", "text": "goodbye", "meaning": "a word you say when you leave", "example": "Goodbye, my friend.", "audioText": "goodbye"},
+    {"id": "w-good-morning", "text": "good morning", "meaning": "hello, before 12 o'clock", "example": "Good morning, teacher.", "audioText": "good morning"},
+    {"id": "w-he", "text": "he", "meaning": "a man or boy", "example": "He is my teacher.", "audioText": "he"},
+    {"id": "w-she", "text": "she", "meaning": "a woman or girl", "example": "She is my friend.", "audioText": "she"},
+    {"id": "w-good-night", "text": "good night", "meaning": "goodbye at night, or before sleep", "example": "Good night, Riya.", "audioText": "good night"},
+    {"id": "w-please", "text": "please", "meaning": "a polite word when you ask", "example": "Your name, please?", "audioText": "please"},
+    {"id": "w-thank-you", "text": "thank you", "meaning": "words you say when someone helps", "example": "Thank you, teacher.", "audioText": "thank you"},
+    {"id": "w-sorry", "text": "sorry", "meaning": "a word you say when you make a mistake", "example": "Sorry, I am not Sam.", "audioText": "sorry"},
+    {"id": "w-yes", "text": "yes", "meaning": "the answer when something is true", "example": "Yes, I am Riya.", "audioText": "yes"},
+    {"id": "w-no", "text": "no", "meaning": "the answer when something is not true", "example": "No, I am not a teacher.", "audioText": "no"},
+    {"id": "w-i", "text": "I", "meaning": "the word for yourself", "example": "I am Sam.", "audioText": "I"},
+    {"id": "w-you", "text": "you", "meaning": "the person you talk to", "example": "You are my friend.", "audioText": "you"},
+    {"id": "w-am", "text": "am", "meaning": "goes with I", "example": "I am a student.", "audioText": "am"},
+    {"id": "w-are", "text": "are", "meaning": "goes with you", "example": "You are a teacher.", "audioText": "are"},
+    {"id": "w-is", "text": "is", "meaning": "goes with he, she and names", "example": "Sam is my friend.", "audioText": "is"},
+    {"id": "w-my", "text": "my", "meaning": "belongs to me", "example": "My teacher is nice.", "audioText": "my"},
+    {"id": "w-your", "text": "your", "meaning": "belongs to you", "example": "Is your name Riya?", "audioText": "your"},
+    {"id": "w-name", "text": "name", "meaning": "the word people call you", "example": "My name is Sam.", "audioText": "name"},
+    {"id": "w-what", "text": "what", "meaning": "asks about a thing", "example": "What is your name?", "audioText": "what"},
+    {"id": "w-how", "text": "how", "meaning": "asks about the way someone is", "example": "How are you?", "audioText": "how"},
+    {"id": "w-where", "text": "where", "meaning": "asks about a place", "example": "Where are you from?", "audioText": "where"},
+    {"id": "w-from", "text": "from", "meaning": "shows the place you start in", "example": "I am from India.", "audioText": "from"},
+    {"id": "w-friend", "text": "friend", "meaning": "a person you like and know well", "example": "Riya is my friend.", "audioText": "friend"},
+    {"id": "w-student", "text": "student", "meaning": "a person who learns", "example": "Are you a student?", "audioText": "student"},
+    {"id": "w-teacher", "text": "teacher", "meaning": "a person who helps you learn", "example": "My teacher is from India.", "audioText": "teacher"},
+    {"id": "w-nice", "text": "nice", "meaning": "good and pleasant", "example": "Your friend is nice.", "audioText": "nice"},
+    {"id": "w-meet", "text": "meet", "meaning": "to see and talk to a person", "example": "Nice to meet you.", "audioText": "meet"},
+    {"id": "w-fine", "text": "fine", "meaning": "well, OK", "example": "I am fine, thank you.", "audioText": "fine"}
+  ],
+  "lessons": [
+    {"id": "d01-l1", "block": "WARMUP", "exercises": [
+      {"type": "multipleChoice", "id": "d01-l1-e01", "wordIds": [], "prompt": "Listen. Which letter do you hear?", "options": ["A", "E", "I"], "answerIndex": 0, "audioText": "A"},
+      {"type": "multipleChoice", "id": "d01-l1-e02", "wordIds": [], "prompt": "Listen. Which letter do you hear?", "options": ["P", "D", "B"], "answerIndex": 2, "audioText": "B"},
+      {"type": "multipleChoice", "id": "d01-l1-e03", "wordIds": [], "prompt": "Listen. Which letter do you hear?", "options": ["A", "E", "I"], "answerIndex": 1, "audioText": "E"},
+      {"type": "multipleChoice", "id": "d01-l1-e04", "wordIds": [], "prompt": "Listen. Which letter do you hear?", "options": ["J", "G", "C"], "answerIndex": 1, "audioText": "G"},
+      {"type": "multipleChoice", "id": "d01-l1-e05", "wordIds": [], "prompt": "Listen. Which letter do you hear?", "options": ["L", "N", "M"], "answerIndex": 2, "audioText": "M"},
+      {"type": "multipleChoice", "id": "d01-l1-e06", "wordIds": [], "prompt": "Listen. Which letter do you hear?", "options": ["Y", "U", "I"], "answerIndex": 0, "audioText": "Y"},
+      {"type": "multipleChoice", "id": "d01-l1-e07", "wordIds": [], "prompt": "Listen to the word. Which letter does it start with?", "options": ["F", "S", "Z"], "answerIndex": 1, "audioText": "sun"},
+      {"type": "multipleChoice", "id": "d01-l1-e08", "wordIds": [], "prompt": "Listen to the word. Which letter does it start with?", "options": ["F", "V", "S"], "answerIndex": 0, "audioText": "fish"},
+      {"type": "multipleChoice", "id": "d01-l1-e09", "wordIds": [], "prompt": "Listen to the word. Which letter does it start with?", "options": ["K", "D", "T"], "answerIndex": 2, "audioText": "table"},
+      {"type": "multipleChoice", "id": "d01-l1-e10", "wordIds": [], "prompt": "Listen to the word. Which letter does it start with?", "options": ["B", "M", "P"], "answerIndex": 2, "audioText": "pen"},
+      {"type": "multipleChoice", "id": "d01-l1-e11", "wordIds": [], "prompt": "Listen to the word. Which letter does it start with?", "options": ["W", "V", "F"], "answerIndex": 1, "audioText": "van"},
+      {"type": "multipleChoice", "id": "d01-l1-e12", "wordIds": [], "prompt": "Listen to the word. Which letter does it start with?", "options": ["W", "M", "V"], "answerIndex": 0, "audioText": "window"}
+    ]},
+    {"id": "d01-l2", "block": "NEW", "exercises": [
+      {"type": "matching", "id": "d01-l2-e01", "wordIds": ["w-hello", "w-hi", "w-goodbye", "w-good-morning", "w-good-night"], "pairs": [{"left": "hello", "right": "👋 you say it when you meet someone"}, {"left": "hi", "right": "a short, friendly hello"}, {"left": "goodbye", "right": "you say it when you leave"}, {"left": "good morning", "right": "☀️ hello, before 12 o'clock"}, {"left": "good night", "right": "🌙 goodbye before sleep"}]},
+      {"type": "matching", "id": "d01-l2-e02", "wordIds": ["w-please", "w-thank-you", "w-sorry", "w-yes", "w-no"], "pairs": [{"left": "please", "right": "polite word when you ask"}, {"left": "thank you", "right": "someone helps you"}, {"left": "sorry", "right": "you make a mistake"}, {"left": "yes", "right": "✅ it is true"}, {"left": "no", "right": "❌ it is not true"}]},
+      {"type": "matching", "id": "d01-l2-e03", "wordIds": ["w-i", "w-you", "w-he", "w-she", "w-my"], "pairs": [{"left": "I", "right": "the word for yourself"}, {"left": "you", "right": "the person you talk to"}, {"left": "he", "right": "👨 a man or boy"}, {"left": "she", "right": "👩 a woman or girl"}, {"left": "my", "right": "belongs to me"}]},
+      {"type": "matching", "id": "d01-l2-e04", "wordIds": ["w-what", "w-how", "w-where", "w-from", "w-name"], "pairs": [{"left": "what", "right": "asks about a thing"}, {"left": "how", "right": "asks about the way someone is"}, {"left": "where", "right": "asks about a place"}, {"left": "from", "right": "shows the place you start in"}, {"left": "name", "right": "the word people call you"}]},
+      {"type": "matching", "id": "d01-l2-e05", "wordIds": ["w-friend", "w-student", "w-teacher", "w-nice", "w-fine"], "pairs": [{"left": "friend", "right": "a person you like"}, {"left": "student", "right": "a person who learns"}, {"left": "teacher", "right": "a person who helps you learn"}, {"left": "nice", "right": "good and pleasant"}, {"left": "fine", "right": "well, OK"}]},
+      {"type": "multipleChoice", "id": "d01-l2-e06", "wordIds": ["w-am"], "prompt": "Which word goes with \"I\"?", "options": ["are", "am", "is"], "answerIndex": 1},
+      {"type": "multipleChoice", "id": "d01-l2-e07", "wordIds": ["w-are"], "prompt": "Which word goes with \"you\"?", "options": ["are", "is", "am"], "answerIndex": 0},
+      {"type": "multipleChoice", "id": "d01-l2-e08", "wordIds": ["w-is"], "prompt": "Which word goes with \"he\" and \"she\"?", "options": ["are", "am", "is"], "answerIndex": 2},
+      {"type": "multipleChoice", "id": "d01-l2-e09", "wordIds": ["w-your"], "prompt": "Which word means \"belongs to you\"?", "options": ["my", "your", "you"], "answerIndex": 1},
+      {"type": "multipleChoice", "id": "d01-l2-e10", "wordIds": ["w-meet"], "prompt": "Which word means \"to see and talk to a person\"?", "options": ["meet", "nice", "name"], "answerIndex": 0},
+      {"type": "multipleChoice", "id": "d01-l2-e11", "wordIds": ["w-good-morning"], "prompt": "☀️ It is 8 o'clock in the morning. What do you say?", "options": ["Goodbye", "Good night", "Good morning"], "answerIndex": 2},
+      {"type": "multipleChoice", "id": "d01-l2-e12", "wordIds": ["w-good-night"], "prompt": "🛏️ You go to sleep. What do you say?", "options": ["Hello", "Good night", "Good morning"], "answerIndex": 1}
+    ]},
+    {"id": "d01-l3", "block": "NEW", "exercises": [
+      {"type": "multipleChoice", "id": "d01-l3-e01", "wordIds": ["w-i", "w-am"], "prompt": "I ___ a student.", "options": ["is", "are", "am"], "answerIndex": 2},
+      {"type": "multipleChoice", "id": "d01-l3-e02", "wordIds": ["w-you", "w-are"], "prompt": "You ___ my friend.", "options": ["are", "is", "am"], "answerIndex": 0},
+      {"type": "multipleChoice", "id": "d01-l3-e03", "wordIds": ["w-he", "w-is"], "prompt": "He ___ my teacher.", "options": ["am", "are", "is"], "answerIndex": 2},
+      {"type": "multipleChoice", "id": "d01-l3-e04", "wordIds": ["w-she", "w-is"], "prompt": "She ___ from India.", "options": ["is", "am", "are"], "answerIndex": 0},
+      {"type": "multipleChoice", "id": "d01-l3-e05", "wordIds": ["w-he"], "prompt": "👨 Sam is a man. ___ is my friend.", "options": ["You", "He", "She"], "answerIndex": 1},
+      {"type": "multipleChoice", "id": "d01-l3-e06", "wordIds": ["w-she"], "prompt": "👩 Riya is a woman. ___ is a teacher.", "options": ["I", "She", "He"], "answerIndex": 1},
+      {"type": "multipleChoice", "id": "d01-l3-e07", "wordIds": ["w-i", "w-am", "w-fine"], "prompt": "Which sentence is right?", "options": ["I am fine.", "I is fine.", "I are fine."], "answerIndex": 0},
+      {"type": "multipleChoice", "id": "d01-l3-e08", "wordIds": ["w-are", "w-you"], "prompt": "___ you a student?", "options": ["Am", "Is", "Are"], "answerIndex": 2},
+      {"type": "typing", "id": "d01-l3-e09", "wordIds": ["w-am"], "prompt": "Type the missing word: I ___ Sam.", "acceptedAnswers": ["am"]},
+      {"type": "typing", "id": "d01-l3-e10", "wordIds": ["w-is"], "prompt": "Type the missing word: My name ___ Riya.", "acceptedAnswers": ["is"]},
+      {"type": "tap", "id": "d01-l3-e11", "wordIds": ["w-i", "w-am", "w-teacher"], "prompt": "Say that you are not a teacher.", "tiles": ["am", "I", "are", "a", "teacher", "not", "is"], "correctOrder": ["I", "am", "not", "a", "teacher"]},
+      {"type": "tap", "id": "d01-l3-e12", "wordIds": ["w-she", "w-is", "w-friend"], "prompt": "👩 Say that she is your friend. Start with \"She\".", "tiles": ["She", "is", "He", "friend", "are", "my"], "correctOrder": ["She", "is", "my", "friend"]}
+    ]},
+    {"id": "d01-l4", "block": "PRACTICE", "exercises": [
+      {"type": "tap", "id": "d01-l4-e01", "wordIds": ["w-my", "w-name", "w-is"], "prompt": "Say that your name is Sam. Start with \"My\".", "tiles": ["is", "name", "am", "Sam", "My", "your"], "correctOrder": ["My", "name", "is", "Sam"]},
+      {"type": "typing", "id": "d01-l4-e02", "wordIds": ["w-good-morning"], "prompt": "☀️ Before 12 o'clock you say: Good ___, teacher.", "acceptedAnswers": ["morning"]},
+      {"type": "speaking", "id": "d01-l4-e03", "wordIds": ["w-hello", "w-i", "w-am"], "targetText": "Hello, I am Sam."},
+      {"type": "multipleChoice", "id": "d01-l4-e04", "wordIds": ["w-thank-you"], "prompt": "Your friend helps you. What do you say?", "options": ["Sorry", "Thank you", "Goodbye"], "answerIndex": 1},
+      {"type": "multipleChoice", "id": "d01-l4-e05", "wordIds": ["w-sorry"], "prompt": "You make a mistake. What do you say?", "options": ["Sorry", "Please", "Hi"], "answerIndex": 0},
+      {"type": "typing", "id": "d01-l4-e06", "wordIds": ["w-goodbye"], "prompt": "You leave. Type one word that starts with \"good\".", "acceptedAnswers": ["goodbye", "good bye", "good-bye"]},
+      {"type": "tap", "id": "d01-l4-e07", "wordIds": ["w-what", "w-your", "w-name"], "prompt": "Ask a person their name.", "tiles": ["your", "is", "my", "you", "name", "What"], "correctOrder": ["What", "is", "your", "name"]},
+      {"type": "speaking", "id": "d01-l4-e08", "wordIds": ["w-what", "w-your", "w-name"], "targetText": "What is your name?"},
+      {"type": "typing", "id": "d01-l4-e09", "wordIds": ["w-fine"], "prompt": "\"How are you?\" \"I am f___, thank you.\" Type the whole word.", "acceptedAnswers": ["fine"]},
+      {"type": "tap", "id": "d01-l4-e10", "wordIds": ["w-where", "w-are", "w-from"], "prompt": "Ask a person about their country. Start with \"Where\".", "tiles": ["what", "is", "are", "Where", "from", "you"], "correctOrder": ["Where", "are", "you", "from"]},
+      {"type": "speaking", "id": "d01-l4-e11", "wordIds": ["w-i", "w-am", "w-from"], "targetText": "I am from India."},
+      {"type": "typing", "id": "d01-l4-e12", "wordIds": ["w-he"], "prompt": "👨 Sam is a man. Type the missing word: ___ is my teacher.", "acceptedAnswers": ["he"]}
+    ]},
+    {"id": "d01-l5", "block": "PRACTICE", "exercises": [
+      {"type": "multipleChoice", "id": "d01-l5-e01", "wordIds": ["w-how", "w-fine"], "prompt": "\"How are you?\" Pick the answer.", "options": ["I am from India.", "My name is Riya.", "I am fine, thank you."], "answerIndex": 2},
+      {"type": "multipleChoice", "id": "d01-l5-e02", "wordIds": ["w-where", "w-from"], "prompt": "\"Where are you from?\" Pick the answer.", "options": ["I am a student.", "I am fine.", "I am from India."], "answerIndex": 2},
+      {"type": "multipleChoice", "id": "d01-l5-e03", "wordIds": ["w-student", "w-yes"], "prompt": "\"Are you a student?\" Pick the answer.", "options": ["My name is Sam.", "Yes, I am.", "Yes, you is."], "answerIndex": 1},
+      {"type": "matching", "id": "d01-l5-e04", "wordIds": ["w-name", "w-from", "w-fine", "w-teacher"], "pairs": [{"left": "What is your name?", "right": "My name is Sam."}, {"left": "Where are you from?", "right": "I am from India."}, {"left": "How are you?", "right": "I am fine."}, {"left": "Are you a teacher?", "right": "No, I am a student."}]},
+      {"type": "tap", "id": "d01-l5-e05", "wordIds": ["w-nice", "w-meet", "w-you"], "prompt": "You meet a new person. Say you are happy to meet them. Start with \"Nice\".", "tiles": ["your", "meet", "you", "Nice", "to", "from"], "correctOrder": ["Nice", "to", "meet", "you"]},
+      {"type": "speaking", "id": "d01-l5-e06", "wordIds": ["w-nice", "w-meet", "w-you"], "targetText": "Nice to meet you."},
+      {"type": "typing", "id": "d01-l5-e07", "wordIds": ["w-meet"], "prompt": "Type the missing word: Nice to ___ you.", "acceptedAnswers": ["meet"]},
+      {"type": "tap", "id": "d01-l5-e08", "wordIds": ["w-i", "w-am", "w-student"], "prompt": "Say that you are a student.", "tiles": ["I", "am", "teacher", "a", "is", "student"], "correctOrder": ["I", "am", "a", "student"]},
+      {"type": "speaking", "id": "d01-l5-e09", "wordIds": ["w-she", "w-is", "w-my", "w-friend"], "targetText": "She is my friend."},
+      {"type": "typing", "id": "d01-l5-e10", "wordIds": ["w-she"], "prompt": "👩 Riya is a woman. Type the missing word: ___ is from India.", "acceptedAnswers": ["she"]},
+      {"type": "typing", "id": "d01-l5-e11", "wordIds": ["w-i", "w-am"], "prompt": "Write the long form of: I'm Riya.", "acceptedAnswers": ["I am Riya"]},
+      {"type": "speaking", "id": "d01-l5-e12", "wordIds": ["w-good-morning", "w-teacher"], "targetText": "Good morning, teacher."}
+    ]},
+    {"id": "d01-l6", "block": "SKILL", "exercises": [
+      {"type": "multipleChoice", "id": "d01-l6-e01", "wordIds": ["w-hello", "w-name"], "prompt": "Listen. What is the name?", "options": ["Riya", "Sam", "India"], "answerIndex": 0, "audioText": "Hello, my name is Riya."},
+      {"type": "multipleChoice", "id": "d01-l6-e02", "wordIds": ["w-student"], "prompt": "Listen. What is Sam?", "options": ["A teacher", "A student", "A friend of Riya"], "answerIndex": 1, "audioText": "I am Sam. I am a student."},
+      {"type": "multipleChoice", "id": "d01-l6-e03", "wordIds": ["w-she", "w-from"], "prompt": "Listen. Who is from India?", "options": ["A woman 👩", "You", "A man 👨"], "answerIndex": 0, "audioText": "She is from India."},
+      {"type": "multipleChoice", "id": "d01-l6-e04", "wordIds": ["w-good-night"], "prompt": "Listen. When do people say this?", "options": ["When they make a mistake", "In the morning ☀️", "At night 🌙"], "answerIndex": 2, "audioText": "Good night, my friend."},
+      {"type": "multipleChoice", "id": "d01-l6-e05", "wordIds": ["w-he", "w-teacher"], "prompt": "Listen. Who is he?", "options": ["My friend", "My teacher", "My student"], "answerIndex": 1, "audioText": "He is my teacher."},
+      {"type": "typing", "id": "d01-l6-e06", "wordIds": ["w-my", "w-name"], "prompt": "Listen and type the sentence.", "acceptedAnswers": ["My name is Sam", "My name's Sam"], "audioText": "My name is Sam."},
+      {"type": "tap", "id": "d01-l6-e07", "wordIds": ["w-where", "w-from"], "prompt": "Listen and build the question.", "tiles": ["Where", "from", "is", "are", "how", "you"], "correctOrder": ["Where", "are", "you", "from"], "audioText": "Where are you from?"},
+      {"type": "typing", "id": "d01-l6-e08", "wordIds": ["w-she", "w-friend"], "prompt": "Listen and type the sentence.", "acceptedAnswers": ["She is my friend", "She's my friend"], "audioText": "She is my friend."}
+    ]},
+    {"id": "d01-l7", "block": "QUIZ", "exercises": [
+      {"type": "multipleChoice", "id": "d01-l7-e01", "wordIds": ["w-student"], "prompt": "Which word means \"a person who learns\"?", "options": ["student", "teacher", "friend"], "answerIndex": 0},
+      {"type": "multipleChoice", "id": "d01-l7-e02", "wordIds": ["w-teacher"], "prompt": "Which word means \"a person who helps you learn\"?", "options": ["student", "name", "teacher"], "answerIndex": 2},
+      {"type": "multipleChoice", "id": "d01-l7-e03", "wordIds": ["w-friend"], "prompt": "Which word means \"a person you like and know well\"?", "options": ["fine", "friend", "meet"], "answerIndex": 1},
+      {"type": "multipleChoice", "id": "d01-l7-e04", "wordIds": ["w-please"], "prompt": "Which polite word do you use when you ask for something?", "options": ["sorry", "goodbye", "please"], "answerIndex": 2},
+      {"type": "multipleChoice", "id": "d01-l7-e05", "wordIds": ["w-how"], "prompt": "\"___ are you?\" \"I am fine.\"", "options": ["How", "What", "Where"], "answerIndex": 0},
+      {"type": "multipleChoice", "id": "d01-l7-e06", "wordIds": ["w-what"], "prompt": "\"___ is your name?\" \"My name is Sam.\"", "options": ["How", "Where", "What"], "answerIndex": 2},
+      {"type": "typing", "id": "d01-l7-e07", "wordIds": ["w-where"], "prompt": "Type the missing word: \"___ are you from?\" \"I am from India.\"", "acceptedAnswers": ["where"]},
+      {"type": "typing", "id": "d01-l7-e08", "wordIds": ["w-from"], "prompt": "Type the missing word: I am ___ India.", "acceptedAnswers": ["from"]},
+      {"type": "typing", "id": "d01-l7-e09", "wordIds": ["w-hi"], "prompt": "Type the short, friendly word for \"hello\".", "acceptedAnswers": ["hi"]},
+      {"type": "typing", "id": "d01-l7-e10", "wordIds": ["w-no"], "prompt": "👩 Riya is a woman. Is Riya a man? Type yes or no.", "acceptedAnswers": ["no"]}
+    ]}
+  ]
+}
