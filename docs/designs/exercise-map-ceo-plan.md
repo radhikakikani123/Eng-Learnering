@@ -19,7 +19,7 @@ docs/designs/english-45-day-app.md (approved design; demo scope Days 1-7)
 ## Accepted Scope
 - Per-stage exercise mix table (baseline, percentages are starting estimates to tune in test).
 - Review days on 7, 14, 21, 28, 35, 42.
-- Mistake pile using stored per-word correct/incorrect counts. A Multiple Choice miss returns as Typing; a Typing miss returns as Typing again (owner, 2026-12-07).
+- Mistake pile using stored per-word correct/incorrect counts. A Multiple Choice miss returns as Typing; a Typing miss returns as Typing again; a Matching or Tap miss returns as Typing; a Speaking miss returns as Speaking again (owner, 2026-12-07).
 
 ## Conflicts to resolve in the design doc
 - Day 7 becomes a review day, so Stage 1 teaches 6 x 30 = 180 new words, not 210. Update the Stage 1 target and the "Days 1-7" success criteria wording. (Done 2026-12-07 in the design doc.)

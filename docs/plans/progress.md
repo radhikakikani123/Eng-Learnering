@@ -61,9 +61,9 @@ APK: `app/build/outputs/apk/debug/app-debug.apk`
 1. Typing and Tap have a required written prompt and optional audio.
 2. A lesson under 80% shows the score and offers "Try again" or "Continue".
    The day is never locked.
-3. Mistake pile: a Multiple Choice miss returns as Typing; a Typing miss
-   returns as Typing again.
+3. Mistake pile: a Multiple Choice, Typing, Matching or Tap miss returns as
+   Typing; a Speaking miss returns as Speaking again.
 
 ## Open questions for the owner
-1. Mistake pile: how does a word missed in Matching, Tap or Speaking return?
-   (Phase 8.)
+1. Phase 3: approve the 30 words in `docs/plans/day01-words.md` before the
+   Day 1 JSON is written.
