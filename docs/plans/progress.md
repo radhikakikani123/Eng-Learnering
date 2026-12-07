@@ -27,7 +27,8 @@ New chat: read this file, then the three docs it builds on
 - [x] 4. Fonts, Multiple Choice screen and text-to-speech playing Day 1 lesson 1
       (the owner has not yet checked sound and look on the phone)
 - [x] 5. Lesson runner, answer checker, Matching, Tap, Typing; all 7 lessons
-      playable without their Speaking items (owner has not checked on the phone)
+      playable without their Speaking items. NOT yet device-tested or installed:
+      the phone was disconnected (2026-12-07)
 - [ ] 6. Speaking with "I said it" fallback. `LessonViewModel` currently leaves
       Speaking out; the day screen says so.
 - [ ] 7. Room, day screen, lesson notes, review notes, resume after kill
