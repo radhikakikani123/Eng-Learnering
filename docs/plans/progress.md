@@ -27,8 +27,8 @@ New chat: read this file, then the three docs it builds on
 - [x] 4. Fonts, Multiple Choice screen and text-to-speech playing Day 1 lesson 1
       (the owner has not yet checked sound and look on the phone)
 - [x] 5. Lesson runner, answer checker, Matching, Tap, Typing; all 7 lessons
-      playable without their Speaking items. NOT yet device-tested or installed:
-      the phone was disconnected (2026-12-07)
+      playable without their Speaking items. Phone tests passed and installed;
+      the owner is checking it
 - [ ] 6. Speaking with "I said it" fallback. `LessonViewModel` currently leaves
       Speaking out; the day screen says so.
 - [ ] 7. Room, day screen, lesson notes, review notes, resume after kill
@@ -77,10 +77,10 @@ APK: `app/build/outputs/apk/debug/app-debug.apk`
 ## Lesson rules as built (phase 5)
 - Typed answers ignore capitals, commas and end marks; apostrophes count
   (owner, 2026-12-07).
-- The 80% score counts first tries only. A repeated miss is practice. (Chosen by
-  Claude, the docs do not say; not yet confirmed.)
-- A matching exercise with any wrong pair counts as missed. (Same: chosen by
-  Claude.)
+- The 80% score counts first tries only. A repeated miss is practice. (Owner
+  confirmed, 2026-12-07.)
+- A matching exercise with any wrong pair counts as missed. (Owner confirmed,
+  2026-12-07.)
 - "Continue" on the score card opens the next lesson.
 - Mistakes are not saved yet. Phase 7 needs, for Matching, which pairs were
   missed; `MatchBoard` only counts them.
