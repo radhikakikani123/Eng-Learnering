@@ -26,10 +26,10 @@ New chat: read this file, then the three docs it builds on
 - [x] 3. Day 1 JSON (30 words, 7 lessons, 78 exercises; words approved)
 - [x] 4. Fonts, Multiple Choice screen and text-to-speech playing Day 1 lesson 1
       (the owner has not yet checked sound and look on the phone)
-- [ ] 5. Lesson runner, answer checker, Matching, Tap, Typing. The runner
-      replaces the stepping in `ChoiceLessonViewModel` and adds the re-queue
-      and the 80% "Try again / Continue" choice.
-- [ ] 6. Speaking with "I said it" fallback
+- [x] 5. Lesson runner, answer checker, Matching, Tap, Typing; all 7 lessons
+      playable without their Speaking items (owner has not checked on the phone)
+- [ ] 6. Speaking with "I said it" fallback. `LessonViewModel` currently leaves
+      Speaking out; the day screen says so.
 - [ ] 7. Room, day screen, lesson notes, review notes, resume after kill
 - [ ] 8. Days 2-7 (Day 7 review only), mistake pile, Day 2 recall test
 - [ ] 9. One-page test script for one real learner
@@ -73,6 +73,16 @@ APK: `app/build/outputs/apk/debug/app-debug.apk`
 3. Mistake pile: a Multiple Choice, Typing, Matching or Tap miss returns as
    Typing; a Speaking miss returns as Speaking again.
 
+## Lesson rules as built (phase 5)
+- Typed answers ignore capitals, commas and end marks; apostrophes count
+  (owner, 2026-12-07).
+- The 80% score counts first tries only. A repeated miss is practice. (Chosen by
+  Claude, the docs do not say; not yet confirmed.)
+- A matching exercise with any wrong pair counts as missed. (Same: chosen by
+  Claude.)
+- "Continue" on the score card opens the next lesson.
+- Mistakes are not saved yet. Phase 7 needs, for Matching, which pairs were
+  missed; `MatchBoard` only counts them.
+
 ## Open questions for the owner
-1. Typing punctuation: the design says "case and punctuation ignored", the plan
-   says only final punctuation is ignored. (Needed for phase 5.)
+None.

@@ -75,7 +75,7 @@ Shared behavior for every exercise: the learner answers, taps Check, sees green 
 | Matching (Exercise_Matching) | Word to meaning | pairs[] | Tap a pair; matched pairs lock |
 | Multiple Choice (01, 02, 03, 05) | Meaning, fill-in-the-blank, listen-and-pick, picture | prompt, options[], answer, optional audio, optional passage | Passage field enables the Reading block |
 | Tap (01, 02) | Build a sentence from word tiles | prompt (required, written), tiles[], correct order, optional audio | Used for Writing practice too |
-| Typing (Exercise_Typing) | Type what you hear or translate | prompt (required, written), accepted answers[], optional audio | Case and punctuation ignored |
+| Typing (Exercise_Typing) | Type what you hear or translate | prompt (required, written), accepted answers[], optional audio | Case, commas and end marks ignored; apostrophes count |
 | Speaking (01-04) | Repeat a sentence, answer a question | target text, recognized text, match % | Rough match only; see defaults |
 | Model-answer card (new) | Writing self-check | prompt, model answer | Learner writes in the Typing box, sees the model answer, taps "close" or "not yet" |
 

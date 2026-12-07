@@ -27,7 +27,7 @@ class AppStartTest {
     /** Recreating the activity is what rotating the phone does. */
     @Test
     fun anAnsweredQuestionSurvivesRotation() {
-        compose.onNodeWithText("Start lesson 1").performClick()
+        compose.onNodeWithText("Lesson 1 · Warm-up").performClick()
         compose.onNodeWithTag("option-0").performScrollTo().performClick()
         compose.onNodeWithText("Check").performClick()
         compose.activityRule.scenario.recreate()

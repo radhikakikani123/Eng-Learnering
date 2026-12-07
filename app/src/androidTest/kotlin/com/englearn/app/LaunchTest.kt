@@ -18,7 +18,7 @@ class LaunchTest {
 
     @Test
     fun lessonOneOpensFromTheBundledContent() {
-        compose.onNodeWithText("Start lesson 1").performClick()
+        compose.onNodeWithText("Lesson 1 · Warm-up").performClick()
         compose.onNodeWithText("1/12").assertIsDisplayed()
     }
 }

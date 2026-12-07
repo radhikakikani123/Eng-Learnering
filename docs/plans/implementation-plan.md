@@ -66,7 +66,7 @@ NOT_STARTED -> NOTES -> EXERCISES(lessonIndex) -> REVIEW_NOTES -> DONE
 
 - A lesson passes at 80% correct. Wrong items re-queue once at the end of the lesson.
 - Under 80%: show the score and offer "Try again" or "Continue". Never lock the day.
-- Answer checker: case-insensitive, trims spaces, ignores final punctuation, accepts every string in `acceptedAnswers`, treats "I am" and "I'm" as equal where listed.
+- Answer checker: case-insensitive, trims spaces, ignores commas and end marks (apostrophes count), accepts every string in `acceptedAnswers`, treats "I am" and "I'm" as equal where listed.
 - Speaking: word-level match, pass at 80%; "I said it" self-rate fallback always available.
 - Mistake pile: for each wrong word, the next days include it as Typing (a Multiple Choice, Typing, Matching or Tap miss -> Typing; a Speaking miss -> Speaking again). Selector is a pure function of `word_progress`, so it is unit-tested.
 - Warm-up (block 1): previous day's 30 words plus yesterday's wrong words, 12 exercises.

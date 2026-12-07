@@ -5,6 +5,8 @@ import android.content.Context
 import android.content.Intent
 import android.provider.Settings
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
@@ -20,10 +22,10 @@ import com.englearn.app.speech.VoiceStatus
 
 /** Connects the lesson to the bundled content and the phone's voice. */
 @Composable
-fun LessonRoute(day: Int, lessonIndex: Int, onExit: () -> Unit) {
+fun LessonRoute(day: Int, lessonIndex: Int, onExit: () -> Unit, onContinue: () -> Unit) {
     val context = LocalContext.current
     val assets = context.applicationContext.assets
-    val lesson = viewModel { ChoiceLessonViewModel(lessonIndex) { assets.loadDay(day) } }
+    val lesson = viewModel { LessonViewModel(lessonIndex) { assets.loadDay(day) } }
 
     val speaker = remember { AndroidSpeaker(context.applicationContext) }
     DisposableEffect(speaker) { onDispose { speaker.shutdown() } }
@@ -33,13 +35,17 @@ fun LessonRoute(day: Int, lessonIndex: Int, onExit: () -> Unit) {
     }
 
     Scaffold { insets ->
-        Box(Modifier.padding(insets)) {
+        // imePadding keeps the Check button above the keyboard.
+        Box(Modifier.padding(insets).consumeWindowInsets(insets).imePadding()) {
             LessonContent(
                 viewModel = lesson,
-                voiceMissing = speaker.status == VoiceStatus.UNAVAILABLE,
-                onPlay = speaker::speak,
-                onInstallVoice = { openVoiceSettings(context) },
+                audio = Audio(
+                    voiceMissing = speaker.status == VoiceStatus.UNAVAILABLE,
+                    play = speaker::speak,
+                    installVoice = { openVoiceSettings(context) },
+                ),
                 onExit = onExit,
+                onContinue = onContinue,
             )
         }
     }

@@ -22,7 +22,7 @@ class AndroidSpeaker(private val context: Context) : Speaker {
     private val main = Handler(Looper.getMainLooper())
     private var engine: TextToSpeech? = null
     private var initialised = false
-    private var pending: String? = null
+    private var pending: Pair<String, Boolean>? = null
 
     init {
         start()
@@ -43,16 +43,17 @@ class AndroidSpeaker(private val context: Context) : Speaker {
         tts.setOnUtteranceProgressListener(listener)
         initialised = true
         status = VoiceStatus.READY
-        pending?.let(::speak)
+        pending?.let { (text, slow) -> speak(text, slow) }
         pending = null
     }
 
     /** Text asked for while the engine is starting is spoken once it is ready. */
-    override fun speak(text: String) {
+    override fun speak(text: String, slow: Boolean) {
         if (!initialised) {
-            pending = text
+            pending = text to slow
             return
         }
+        engine?.setSpeechRate(if (slow) SLOW_RATE else 1f)
         if (engine?.speak(text, TextToSpeech.QUEUE_FLUSH, null, text) != TextToSpeech.SUCCESS) {
             status = VoiceStatus.UNAVAILABLE
         }
@@ -75,6 +76,10 @@ class AndroidSpeaker(private val context: Context) : Speaker {
         engine?.shutdown()
         engine = null
         initialised = false
+    }
+
+    private companion object {
+        const val SLOW_RATE = 0.6f
     }
 
     private val listener = object : UtteranceProgressListener() {

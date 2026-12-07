@@ -24,9 +24,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.englearn.app.R
 import com.englearn.app.ui.theme.CorrectGreen
@@ -34,7 +36,7 @@ import com.englearn.app.ui.theme.CorrectTint
 import com.englearn.app.ui.theme.WrongRed
 import com.englearn.app.ui.theme.WrongTint
 
-private val Rounded = RoundedCornerShape(16.dp)
+val Rounded = RoundedCornerShape(16.dp)
 
 @Composable
 fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
@@ -91,12 +93,7 @@ fun OptionCard(
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
-    val (fill, edge) = when (mark) {
-        OptionMark.NONE -> colors.surface to colors.outline
-        OptionMark.SELECTED -> colors.primaryContainer to colors.primary
-        OptionMark.CORRECT -> CorrectTint to CorrectGreen
-        OptionMark.WRONG -> WrongTint to WrongRed
-    }
+    val (fill, edge) = markColors(mark)
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -121,5 +118,35 @@ fun OptionCard(
             Text("$number", style = MaterialTheme.typography.labelLarge, color = colors.onSurfaceVariant)
         }
         Text(text, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
+    }
+}
+
+/** A word or meaning to tap, used by Matching and Tap. */
+@Composable
+fun Tile(text: String, mark: OptionMark, enabled: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val (fill, edge) = markColors(mark)
+    val shape = RoundedCornerShape(12.dp)
+    Box(
+        modifier = modifier
+            .clip(shape)
+            .background(fill)
+            .border(2.dp, edge, shape)
+            .selectable(selected = mark == OptionMark.SELECTED, enabled = enabled, role = Role.Button, onClick = onClick)
+            .heightIn(min = 52.dp)
+            .padding(horizontal = 14.dp, vertical = 10.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(text, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium, textAlign = TextAlign.Center)
+    }
+}
+
+@Composable
+private fun markColors(mark: OptionMark): Pair<Color, Color> {
+    val colors = MaterialTheme.colorScheme
+    return when (mark) {
+        OptionMark.NONE -> colors.surface to colors.outline
+        OptionMark.SELECTED -> colors.primaryContainer to colors.primary
+        OptionMark.CORRECT -> CorrectTint to CorrectGreen
+        OptionMark.WRONG -> WrongTint to WrongRed
     }
 }
