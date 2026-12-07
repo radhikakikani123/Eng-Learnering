@@ -38,5 +38,9 @@ data class LessonRun(
 
     companion object {
         const val PASS_PERCENT = 80
+
+        /** Rebuilds an attempt from its saved answers, '1' right and '0' wrong. */
+        fun replay(exercises: List<Exercise>, answers: String): LessonRun =
+            answers.fold(LessonRun(exercises)) { run, mark -> run.answer(mark == '1').advance() }
     }
 }

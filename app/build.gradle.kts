@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.ksp)
 }
 
 android {
@@ -31,6 +32,11 @@ android {
     }
 }
 
+// Each schema version is written here and committed, so migrations can be tested.
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
+}
+
 // No app is built from broken content.
 tasks.named("preBuild") {
     dependsOn(":shared:validateContent")
@@ -45,6 +51,8 @@ dependencies {
     implementation(libs.navigation.compose)
     implementation(libs.lifecycle.runtime.compose)
     implementation(libs.lifecycle.viewmodel.compose)
+    implementation(libs.room.runtime)
+    ksp(libs.room.compiler)
 
     testImplementation(platform(libs.compose.bom))
     testImplementation(libs.compose.ui.test.junit4)

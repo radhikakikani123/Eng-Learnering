@@ -69,8 +69,13 @@ fun LessonContent(
         AlertDialog(
             onDismissRequest = { askToLeave = false },
             title = { Text("Leave this lesson?") },
-            text = { Text("You will start it again from the first question.") },
-            confirmButton = { TextButton(onClick = { askToLeave = false; onExit() }) { Text("Leave") } },
+            text = {
+                Text(
+                    if (viewModel.retrying) "This second try will not be kept. Your best score is."
+                    else "Your answers are saved. You will come back to this question.",
+                )
+            },
+            confirmButton = { TextButton(onClick = { askToLeave = false; viewModel.leave(); onExit() }) { Text("Leave") } },
             dismissButton = { TextButton(onClick = { askToLeave = false }) { Text("Stay") } },
         )
     }

@@ -4,6 +4,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
+import com.englearn.app.data.SavedLesson
 import com.englearn.shared.Heard
 import com.englearn.shared.content.ContentException
 import com.englearn.shared.content.Day
@@ -12,6 +13,8 @@ import com.englearn.shared.lesson.AnswerChecker
 import com.englearn.shared.lesson.LessonRun
 import com.englearn.shared.lesson.MatchBoard
 import com.englearn.shared.lesson.SpeechMatch
+import com.englearn.shared.progress.LessonScore
+import com.englearn.shared.progress.answerRows
 import java.io.IOException
 
 /** What the learner has entered for the current exercise, not yet moved past. */
@@ -53,11 +56,20 @@ sealed interface LessonState {
     data class Finished(val score: Int, val total: Int, val passed: Boolean) : LessonState
 }
 
-/** Runs one lesson of one day. */
-class LessonViewModel(lessonIndex: Int, loadDay: () -> Day) : ViewModel() {
+/** Runs one lesson of one day, picking up a saved attempt where it stopped. */
+class LessonViewModel(
+    lessonIndex: Int,
+    saved: SavedLesson = SavedLesson(),
+    private val recorder: LessonRecorder = LessonRecorder.None,
+    loadDay: () -> Day,
+) : ViewModel() {
     private var exercises: List<Exercise> = emptyList()
 
-    var state: LessonState by mutableStateOf(load(lessonIndex, loadDay))
+    /** In a "Try again", which is dropped if the learner leaves it. */
+    var retrying = saved.retrying
+        private set
+
+    var state: LessonState by mutableStateOf(load(lessonIndex, saved, loadDay))
         private set
 
     fun select(option: Int) = edit { it.copy(selected = option) }
@@ -94,13 +106,14 @@ class LessonViewModel(lessonIndex: Int, loadDay: () -> Day) : ViewModel() {
             Heard.Unavailable -> SpeechTry()
         }
         val passed = (speech.percent ?: 0) >= SpeechMatch.PASS_PERCENT
-        it.copy(draft = it.draft.copy(speech = speech), run = if (passed) it.run.answer(true) else it.run)
+        val tried = it.copy(draft = it.draft.copy(speech = speech))
+        if (passed) answer(tried, true) else tried
     }
 
     /** The self-rating fallback. */
     fun saidIt() = playing {
         if (it.exercise !is Exercise.Speaking) it
-        else it.copy(draft = it.draft.copy(speech = it.draft.speech.copy(listening = false)), run = it.run.answer(true))
+        else answer(it.copy(draft = it.draft.copy(speech = it.draft.speech.copy(listening = false))), true)
     }
 
     fun check() = playing {
@@ -112,22 +125,29 @@ class LessonViewModel(lessonIndex: Int, loadDay: () -> Day) : ViewModel() {
             // Matching marks itself when the last pair locks.
             is Exercise.Matching, is Exercise.Speaking, is Exercise.ModelAnswerCard -> return@playing it
         }
-        if (it.canCheck) it.copy(run = it.run.answer(correct)) else it
+        if (it.canCheck) answer(it, correct) else it
     }
 
     fun next() = playing {
         // Moving on from a low speaking score is what makes it a miss.
         val leftBehind = it.exercise is Exercise.Speaking && it.run.answered == null && it.canCheck
-        val run = (if (leftBehind) it.run.answer(false) else it.run).advance()
+        val run = (if (leftBehind) answer(it, false).run else it.run).advance()
         when {
             run === it.run -> it
-            run.finished -> LessonState.Finished(run.score, run.total, run.passed)
-            else -> LessonState.Playing(run)
+            else -> stateFor(run)
         }
     }
 
     fun retry() {
-        if (state is LessonState.Finished) state = LessonState.Playing(LessonRun(exercises))
+        if (state !is LessonState.Finished) return
+        recorder.restarted()
+        retrying = true
+        state = LessonState.Playing(LessonRun(exercises))
+    }
+
+    /** The learner chose to leave. */
+    fun leave() {
+        if (retrying) recorder.retryGivenUp()
     }
 
     /** Changes the draft, which is frozen once the answer is checked. */
@@ -140,20 +160,48 @@ class LessonViewModel(lessonIndex: Int, loadDay: () -> Day) : ViewModel() {
         val matching = it.exercise as? Exercise.Matching
         if (matching == null || it.run.answered != null) return@playing it
         val board = change(it.draft.board)
-        val done = board.matched.size == matching.pairs.size
-        it.copy(
-            draft = it.draft.copy(board = board),
-            // Right only if no wrong pair was tried on the way.
-            run = if (done) it.run.answer(board.mistakes == 0) else it.run,
-        )
+        val matched = it.copy(draft = it.draft.copy(board = board))
+        // Right only if no wrong pair was tried on the way.
+        if (board.matched.size == matching.pairs.size) return@playing answer(matched, board.mistakes == 0)
+        // Saved at once, so leaving does not wipe a miss.
+        if (board.missed != it.draft.board.missed) recorder.pairsMissed(board.missed)
+        matched
     }
+
+    /** Marks the exercise on screen and saves the answer. */
+    private fun answer(playing: LessonState.Playing, correct: Boolean): LessonState.Playing {
+        val run = playing.run.answer(correct)
+        if (run === playing.run) return playing
+        val draft = playing.draft
+        val given = when (val e = playing.exercise) {
+            is Exercise.MultipleChoice -> draft.selected?.let(e.options::get).orEmpty()
+            is Exercise.Tap -> draft.tiles.joinToString(" ", transform = e.tiles::get)
+            is Exercise.Typing -> draft.typed.trim()
+            is Exercise.Speaking -> draft.speech.heard.orEmpty()
+            is Exercise.Matching, is Exercise.ModelAnswerCard -> ""
+        }
+        recorder.answered(
+            rows = answerRows(playing.exercise, correct, given, draft.board.missed, run.isRepeat),
+            correct = correct,
+            result = if (run.position == run.queue.lastIndex) LessonScore(run.score, run.total) else null,
+        )
+        return playing.copy(run = run)
+    }
+
+    private fun stateFor(run: LessonRun, missedPairs: Set<Int> = emptySet()): LessonState =
+        if (run.finished) {
+            LessonState.Finished(run.score, run.total, run.passed)
+        } else {
+            val board = MatchBoard(mistakes = missedPairs.size, missed = missedPairs)
+            LessonState.Playing(run, Draft(board = board))
+        }
 
     private fun playing(change: (LessonState.Playing) -> LessonState) {
         val current = state as? LessonState.Playing ?: return
         state = change(current)
     }
 
-    private fun load(lessonIndex: Int, loadDay: () -> Day): LessonState {
+    private fun load(lessonIndex: Int, saved: SavedLesson, loadDay: () -> Day): LessonState {
         val day = try {
             loadDay()
         } catch (e: IOException) {
@@ -161,13 +209,11 @@ class LessonViewModel(lessonIndex: Int, loadDay: () -> Day) : ViewModel() {
         } catch (e: ContentException) {
             return LessonState.Failed("The lesson file is broken. ${e.message}")
         }
-        // The writing card has no screen yet, so it is left out.
-        exercises = day.lessons.getOrNull(lessonIndex)?.exercises.orEmpty()
-            .filterNot { it is Exercise.ModelAnswerCard }
+        exercises = day.lessons.getOrNull(lessonIndex)?.playable.orEmpty()
         return if (exercises.isEmpty()) {
             LessonState.Failed("This lesson cannot be played yet.")
         } else {
-            LessonState.Playing(LessonRun(exercises))
+            stateFor(LessonRun.replay(exercises, saved.answers), saved.missedPairs)
         }
     }
 }

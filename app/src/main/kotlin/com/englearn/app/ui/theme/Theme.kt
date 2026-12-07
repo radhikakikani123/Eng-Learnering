@@ -15,6 +15,11 @@ val WrongRed = Color(0xFFC62828)
 val WrongTint = Color(0xFFFDE8E8)
 val WrongInk = Color(0xFF8E1B1B)
 
+/** Marks the weekly review day. */
+val ReviewTint = Color(0xFFFFF1D6)
+val ReviewEdge = Color(0xFFE5B04A)
+val ReviewInk = Color(0xFF7A4B00)
+
 private val Ink = Color(0xFF1B2340)
 private val Muted = Color(0xFF4B5575)
 private val Line = Color(0xFFE1E5F2)

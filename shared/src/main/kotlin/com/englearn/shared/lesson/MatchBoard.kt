@@ -11,6 +11,8 @@ data class MatchBoard(
     /** The last two that did not belong together, until the next tap. */
     val wrong: Pair<Int, Int>? = null,
     val mistakes: Int = 0,
+    /** Every pair that was part of a wrong try, on either side. */
+    val missed: Set<Int> = emptySet(),
 ) {
     fun tapLeft(pair: Int) = if (pair in matched) this else copy(left = pair, wrong = null).settle()
 
@@ -22,7 +24,7 @@ data class MatchBoard(
         return if (l == r) {
             copy(matched = matched + l, left = null, right = null)
         } else {
-            copy(left = null, right = null, wrong = l to r, mistakes = mistakes + 1)
+            copy(left = null, right = null, wrong = l to r, mistakes = mistakes + 1, missed = missed + l + r)
         }
     }
 }

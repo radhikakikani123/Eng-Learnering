@@ -16,6 +16,8 @@ New chat: read this file, then the three docs it builds on
 - After a phase that changes the app, install it (`./gradlew :app:installDebug`).
   Do not open the app or take screenshots: the owner checks and reports.
 - Device tests remove the app when they finish, so run them before installing.
+  That also deletes the progress saved on the phone: tell the owner, and ask
+  first if a real learner is partway through.
 - Kotlin + Compose. `shared` is pure Kotlin. White theme, indigo #3348E0; green
   and red only for correct and wrong. Original art and sounds. No timer.
 - Write tests with the code. Pin dependency versions.
@@ -33,7 +35,8 @@ New chat: read this file, then the three docs it builds on
       Real recognition quality and the permission prompt are NOT yet checked by
       the owner. If it hears A1 accents badly, the design says to ship Speaking
       as self-rate only.
-- [ ] 7. Room, day screen, lesson notes, review notes, resume after kill
+- [x] 7. Room, day screen, lesson notes, review notes, resume after kill. Phone
+      tests passed and installed; the owner has not yet checked it
 - [ ] 8. Days 2-7 (Day 7 review only), mistake pile, Day 2 recall test
 - [ ] 9. One-page test script for one real learner
 
@@ -88,8 +91,25 @@ APK: `app/build/outputs/apk/debug/app-debug.apk`
   recognizer's guesses, pass at 80%. A low match can be retried; it becomes a
   miss only on Continue. "I said it" counts as correct. (Chosen by Claude where
   the docs do not say.)
-- Mistakes are not saved yet. Phase 7 needs, for Matching, which pairs were
-  missed; `MatchBoard` only counts them.
+
+## Saving and screens as built (phase 7)
+- Room, schema version 1, exported to `app/schemas/`. Any table change now needs
+  a version bump, a migration and a migration test.
+- `answer_log` has one row per word per answer, with the exercise type and, for
+  Matching, the pair index. `word_progress` counts every answer, repeats and
+  retries too. Phase 8 reads these.
+- A wrong Matching try marks both words involved as missed. (Chosen by Claude.)
+- Lessons play in order from the day screen; the old lesson list is gone, as in
+  the approved design.
+- Resume: the app opens on the day screen, and "Continue lesson N" goes to the
+  first unanswered exercise.
+- Leaving a "Try again" halfway drops that second try, so it never blocks the
+  next lesson. Closing the app during one resumes it.
+- "Done" and "Day 1 complete" are indigo, not the design's green, because of the
+  green and red rule above.
+- Left out: the streak chip (owner), and the review notes line saying missed
+  words return tomorrow. Add that line with the mistake pile in phase 8.
+- Day 1 is fixed in `AppNavHost.kt` (`TODAY`). Phase 8 must choose the day.
 
 ## Open questions for the owner
-None.
+- Should "Done" states be green as drawn, or stay indigo?

@@ -1,11 +1,8 @@
 package com.englearn.app.ui.lesson
 
 import android.Manifest
-import android.content.ActivityNotFoundException
 import android.content.Context
-import android.content.Intent
 import android.content.pm.PackageManager
-import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
@@ -14,20 +11,20 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.englearn.app.EngLearnApp
 import com.englearn.app.content.loadDay
+import com.englearn.app.data.SavedLesson
 import com.englearn.app.speech.AndroidListener
-import com.englearn.app.speech.AndroidSpeaker
-import com.englearn.app.speech.VoiceStatus
 import com.englearn.shared.Heard
 
 /** Connects the lesson to the bundled content and the phone's voice. */
@@ -35,14 +32,20 @@ import com.englearn.shared.Heard
 fun LessonRoute(day: Int, lessonIndex: Int, onExit: () -> Unit, onContinue: () -> Unit) {
     val context = LocalContext.current
     val assets = context.applicationContext.assets
-    val lesson = viewModel { LessonViewModel(lessonIndex) { assets.loadDay(day) } }
-
-    val speaker = remember { AndroidSpeaker(context.applicationContext) }
-    DisposableEffect(speaker) { onDispose { speaker.shutdown() } }
-    LifecycleResumeEffect(speaker) {
-        speaker.retryIfUnavailable()
-        onPauseOrDispose { speaker.stop() }
+    val progress = (context.applicationContext as EngLearnApp).progress
+    val content = remember(day) { runCatching { assets.loadDay(day) } }
+    // The saved attempt is read before the lesson can start.
+    val saved by produceState<SavedLesson?>(null) {
+        val id = content.getOrNull()?.lessons?.getOrNull(lessonIndex)?.id
+        value = if (id == null) SavedLesson() else progress.savedLesson(id)
     }
+    val resume = saved ?: return
+    val lesson = viewModel {
+        LessonViewModel(lessonIndex, resume, SavingRecorder(progress, content, lessonIndex)) { content.getOrThrow() }
+    }
+    CountTime { progress.addTime(day, it) }
+
+    val speaker = rememberPhoneSpeaker()
 
     val listener = remember { AndroidListener(context.applicationContext) }
     var micBlocked by remember { mutableStateOf(false) }
@@ -77,11 +80,7 @@ fun LessonRoute(day: Int, lessonIndex: Int, onExit: () -> Unit, onContinue: () -
         Box(Modifier.padding(insets).consumeWindowInsets(insets).imePadding()) {
             LessonContent(
                 viewModel = lesson,
-                audio = Audio(
-                    voiceMissing = speaker.status == VoiceStatus.UNAVAILABLE,
-                    play = speaker::speak,
-                    installVoice = { openVoiceSettings(context) },
-                ),
+                audio = speaker.asAudio(context),
                 mic = Mic(
                     available = listener.isAvailable && !micBlocked,
                     start = {
@@ -99,11 +98,3 @@ fun LessonRoute(day: Int, lessonIndex: Int, onExit: () -> Unit, onContinue: () -
 
 private fun hasMicPermission(context: Context) =
     context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
-
-private fun openVoiceSettings(context: Context) {
-    try {
-        context.startActivity(Intent("com.android.settings.TTS_SETTINGS"))
-    } catch (e: ActivityNotFoundException) {
-        context.startActivity(Intent(Settings.ACTION_SETTINGS))
-    }
-}

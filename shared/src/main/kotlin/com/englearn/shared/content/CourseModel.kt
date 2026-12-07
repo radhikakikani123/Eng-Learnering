@@ -49,7 +49,10 @@ data class Lesson(
     val id: String,
     val block: Block,
     val exercises: List<Exercise>,
-)
+) {
+    /** The writing card has no screen yet, so it is left out. */
+    val playable: List<Exercise> get() = exercises.filterNot { it is Exercise.ModelAnswerCard }
+}
 
 @Serializable
 enum class Block { WARMUP, NEW, PRACTICE, SKILL, QUIZ }

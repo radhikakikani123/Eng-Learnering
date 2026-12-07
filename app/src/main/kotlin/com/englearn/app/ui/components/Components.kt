@@ -29,6 +29,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.englearn.app.R
 import com.englearn.app.ui.theme.CorrectGreen
@@ -54,6 +55,17 @@ fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifi
     }
 }
 
+/** A rounded bar filled to [fraction]. */
+@Composable
+fun ProgressTrack(fraction: Float, modifier: Modifier = Modifier, height: Dp = 8.dp) {
+    Box(modifier.fillMaxWidth().height(height).clip(CircleShape).background(MaterialTheme.colorScheme.outline)) {
+        Box(
+            Modifier.fillMaxWidth(fraction).fillMaxHeight()
+                .clip(CircleShape).background(MaterialTheme.colorScheme.primary),
+        )
+    }
+}
+
 /** Close button, progress bar and "5/12". */
 @Composable
 fun LessonTopBar(position: Int, total: Int, onClose: () -> Unit) {
@@ -65,14 +77,7 @@ fun LessonTopBar(position: Int, total: Int, onClose: () -> Unit) {
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        Box(
-            Modifier.weight(1f).height(10.dp).clip(CircleShape).background(MaterialTheme.colorScheme.outline),
-        ) {
-            Box(
-                Modifier.fillMaxWidth(position.toFloat() / total).fillMaxHeight()
-                    .clip(CircleShape).background(MaterialTheme.colorScheme.primary),
-            )
-        }
+        ProgressTrack(position.toFloat() / total, Modifier.weight(1f), height = 10.dp)
         Text(
             "$position/$total",
             style = MaterialTheme.typography.labelLarge,
