@@ -8,13 +8,17 @@ import androidx.compose.ui.graphics.Color
 val Indigo = Color(0xFF3348E0)
 
 /** Only for marking an answer correct or wrong, never for decoration. */
-val CorrectGreen = Color(0xFF1B7F3B)
+val CorrectGreen = Color(0xFF0F7B3E)
+val CorrectTint = Color(0xFFE3F4EA)
+val CorrectInk = Color(0xFF0B5A2D)
 val WrongRed = Color(0xFFC62828)
+val WrongTint = Color(0xFFFDE8E8)
+val WrongInk = Color(0xFF8E1B1B)
 
-private val Ink = Color(0xFF1A1C23)
-private val Muted = Color(0xFF5C606C)
-private val Line = Color(0xFFD9DBE3)
-private val IndigoTint = Color(0xFFE9EBFC)
+private val Ink = Color(0xFF1B2340)
+private val Muted = Color(0xFF4B5575)
+private val Line = Color(0xFFE1E5F2)
+private val IndigoTint = Color(0xFFE8ECFF)
 
 // Every surface role is set so Material's default purple tints never appear.
 private val Colors = lightColorScheme(
@@ -46,5 +50,5 @@ private val Colors = lightColorScheme(
 
 @Composable
 fun EngLearnTheme(content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = Colors, content = content)
+    MaterialTheme(colorScheme = Colors, typography = AppTypography, content = content)
 }
