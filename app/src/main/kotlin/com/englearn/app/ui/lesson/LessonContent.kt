@@ -32,6 +32,7 @@ import com.englearn.shared.lesson.LessonRun
 fun LessonContent(
     viewModel: LessonViewModel,
     audio: Audio,
+    mic: Mic,
     /** Leaves for the day screen. */
     onExit: () -> Unit,
     /** Moves past a finished lesson, whatever the score. */
@@ -55,11 +56,12 @@ fun LessonContent(
                     is Exercise.MultipleChoice -> e.audioText
                     is Exercise.Tap -> e.audioText
                     is Exercise.Typing -> e.audioText
+                    is Exercise.Speaking -> e.targetText
                     else -> null
                 }
                 sound?.let { audio.play(it, false) }
             }
-            ExerciseScreen(state, viewModel, audio, onClose = { askToLeave = true })
+            ExerciseScreen(state, viewModel, audio, mic, onClose = { askToLeave = true })
         }
     }
 

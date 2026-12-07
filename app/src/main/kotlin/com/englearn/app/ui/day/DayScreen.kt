@@ -56,7 +56,7 @@ fun DayScreen(day: Int, onStartLesson: (index: Int) -> Unit) {
                 Text("The lessons for this day cannot be read.", style = MaterialTheme.typography.bodyLarge)
             } else {
                 Text(
-                    text = "Speaking questions are not added yet. Progress is not saved yet.",
+                    text = "Progress is not saved yet.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

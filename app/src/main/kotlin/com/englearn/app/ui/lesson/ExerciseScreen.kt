@@ -36,7 +36,13 @@ data class Audio(
 
 /** The frame every exercise shares: progress, the exercise, feedback and one button. */
 @Composable
-fun ExerciseScreen(state: LessonState.Playing, viewModel: LessonViewModel, audio: Audio, onClose: () -> Unit) {
+fun ExerciseScreen(
+    state: LessonState.Playing,
+    viewModel: LessonViewModel,
+    audio: Audio,
+    mic: Mic,
+    onClose: () -> Unit,
+) {
     val run = state.run
     val checked = run.answered != null
     Column(
@@ -60,18 +66,21 @@ fun ExerciseScreen(state: LessonState.Playing, viewModel: LessonViewModel, audio
                         TapBody(exercise, state.draft.tiles, checked, audio, viewModel::addTile, viewModel::removeTile)
                     is Exercise.Typing ->
                         TypingBody(exercise, state.draft.typed, checked, audio, viewModel::type, viewModel::check)
-                    // Left out by the view model until they have screens.
-                    is Exercise.Speaking, is Exercise.ModelAnswerCard -> Unit
+                    is Exercise.Speaking ->
+                        SpeakingBody(exercise, state.draft.speech, checked, audio, mic, viewModel::saidIt)
+                    // Left out by the view model until it has a screen.
+                    is Exercise.ModelAnswerCard -> Unit
                 }
             }
         }
 
         run.answered?.let { Feedback(it, state) }
+        // Matching and Speaking have no Check: they are marked as the learner goes.
+        val marksItself = state.exercise is Exercise.Matching || state.exercise is Exercise.Speaking
         PrimaryButton(
-            // Matching has no Check: each pair is marked as it is tapped.
-            text = if (checked || state.exercise is Exercise.Matching) "Continue" else "Check",
+            text = if (checked || marksItself) "Continue" else "Check",
             enabled = checked || state.canCheck,
-            onClick = if (checked) viewModel::next else viewModel::check,
+            onClick = if (checked || marksItself) viewModel::next else viewModel::check,
         )
     }
 }

@@ -29,8 +29,10 @@ New chat: read this file, then the three docs it builds on
 - [x] 5. Lesson runner, answer checker, Matching, Tap, Typing; all 7 lessons
       playable without their Speaking items. Phone tests passed and installed;
       the owner is checking it
-- [ ] 6. Speaking with "I said it" fallback. `LessonViewModel` currently leaves
-      Speaking out; the day screen says so.
+- [x] 6. Speaking with "I said it" fallback. Phone tests passed and installed.
+      Real recognition quality and the permission prompt are NOT yet checked by
+      the owner. If it hears A1 accents badly, the design says to ship Speaking
+      as self-rate only.
 - [ ] 7. Room, day screen, lesson notes, review notes, resume after kill
 - [ ] 8. Days 2-7 (Day 7 review only), mistake pile, Day 2 recall test
 - [ ] 9. One-page test script for one real learner
@@ -82,6 +84,10 @@ APK: `app/build/outputs/apk/debug/app-debug.apk`
 - A matching exercise with any wrong pair counts as missed. (Owner confirmed,
   2026-12-07.)
 - "Continue" on the score card opens the next lesson.
+- Speaking: match = share of the sentence's words heard in order, best of the
+  recognizer's guesses, pass at 80%. A low match can be retried; it becomes a
+  miss only on Continue. "I said it" counts as correct. (Chosen by Claude where
+  the docs do not say.)
 - Mistakes are not saved yet. Phase 7 needs, for Matching, which pairs were
   missed; `MatchBoard` only counts them.
 

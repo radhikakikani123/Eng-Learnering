@@ -17,6 +17,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.englearn.app.content.loadDay
 import com.englearn.app.ui.theme.EngLearnTheme
+import com.englearn.shared.Heard
 import com.englearn.shared.content.ContentException
 import com.englearn.shared.content.Exercise
 import org.junit.Assert.assertEquals
@@ -36,6 +37,7 @@ class LessonScreenTest {
     private val played = mutableListOf<Pair<String, Boolean>>()
     private var exits = 0
     private var continues = 0
+    private var micStarts = 0
 
     private val day by lazy { compose.activity.assets.loadDay(1) }
 
@@ -50,12 +52,13 @@ class LessonScreenTest {
 
     private val LessonViewModel.playing get() = state as LessonState.Playing
 
-    private fun show(model: LessonViewModel, voiceMissing: Boolean = false) = model.also {
+    private fun show(model: LessonViewModel, voiceMissing: Boolean = false, micAvailable: Boolean = true) = model.also {
         compose.setContent {
             EngLearnTheme {
                 LessonContent(
                     viewModel = it,
                     audio = Audio(voiceMissing, play = { text, slow -> played += text to slow }, installVoice = {}),
+                    mic = Mic(micAvailable, start = { micStarts++; it.listening() }, stop = { it.stoppedListening() }),
                     onExit = { exits++ },
                     onContinue = { continues++ },
                 )
@@ -99,8 +102,90 @@ class LessonScreenTest {
                     tag("right-$it").performClick()
                 }
             }
+            is Exercise.Speaking -> if (correctly) {
+                compose.onNodeWithText("I said it (if the microphone does not work)").performScrollTo().performClick()
+            } else {
+                hear(model, "banana")
+            }
             else -> error("no screen for $e")
         }
+    }
+
+    private fun hear(model: LessonViewModel, vararg guesses: String) = says(model, Heard.Words(guesses.toList()))
+
+    private fun says(model: LessonViewModel, heard: Heard) {
+        compose.runOnUiThread { model.heard(model.playing.run.position, heard) }
+        compose.waitForIdle()
+    }
+
+    private fun mic() = compose.onNodeWithContentDescription("Tap to speak").performScrollTo()
+
+    private val target get() = "What is your name?"
+
+    private fun speaking() = only<Exercise.Speaking> { it.targetText == target }
+
+    @Test
+    fun aGoodMatchPasses() {
+        val model = show(speaking())
+        compose.onNodeWithText("Continue").assertIsNotEnabled()
+        mic().performClick()
+        assertEquals(1, micStarts)
+        compose.onNodeWithText("Listening…").assertExists()
+        // The best of the recognizer's guesses counts.
+        hear(model, "what is your game", "what's your name")
+        compose.onNodeWithText("We heard: \"what's your name\" (100% match).").assertExists()
+        compose.onNodeWithText("Correct.").assertIsDisplayed()
+        mic().assertIsNotEnabled()
+        tap("Continue")
+        compose.onNodeWithText("1 of 1 correct on the first try").assertIsDisplayed()
+    }
+
+    @Test
+    fun aLowMatchCanBeTriedAgain() {
+        val model = show(speaking())
+        hear(model, "what is your game")
+        compose.onNodeWithText("We heard: \"what is your game\" (75% match). Try again, or Continue to move on.")
+            .assertExists()
+        assertEquals(null, model.playing.run.answered)
+        hear(model, "what is your name")
+        assertEquals(true, model.playing.run.answered)
+    }
+
+    @Test
+    fun leavingALowMatchBehindIsAMiss() {
+        val model = show(speaking())
+        play(model, false)
+        compose.onNodeWithText("2/2").assertIsDisplayed()
+        compose.onNodeWithText("Continue").assertIsNotEnabled()
+        play(model, true)
+        compose.onNodeWithText("0 of 1 correct on the first try\nYou need 80% to pass.").assertIsDisplayed()
+    }
+
+    @Test
+    fun hearingNothingIsNotAMiss() {
+        val model = show(speaking())
+        mic().performClick()
+        says(model, Heard.Silence)
+        compose.onNodeWithText("We did not hear you. Try again.").assertExists()
+        compose.onNodeWithText("Continue").assertIsNotEnabled()
+        assertEquals(null, model.playing.run.answered)
+    }
+
+    @Test
+    fun withoutAMicrophoneOnlyISaidItIsOffered() {
+        val model = show(speaking(), micAvailable = false)
+        compose.onNodeWithContentDescription("Tap to speak").assertDoesNotExist()
+        compose.onNodeWithText("I said it").performScrollTo().performClick()
+        assertEquals(true, model.playing.run.answered)
+    }
+
+    @Test
+    fun aLateResultDoesNotLandOnTheNextExercise() {
+        val model = show(only<Exercise.Speaking>(2))
+        val first = model.listening()!!
+        play(model, true)
+        compose.runOnUiThread { model.heard(first, Heard.Words(listOf("banana"))) }
+        assertEquals(SpeechTry(), model.playing.draft.speech)
     }
 
     private fun play(model: LessonViewModel, vararg answers: Boolean) = answers.forEach {
@@ -129,11 +214,6 @@ class LessonScreenTest {
     @Test fun solvesLesson6() = solveWholeLesson(5)
 
     @Test fun solvesLesson7() = solveWholeLesson(6)
-
-    @Test
-    fun speakingIsLeftOutForNow() {
-        assertEquals(9, lesson(3).playing.run.total)
-    }
 
     @Test
     fun aMissIsAskedAgainOnce() {

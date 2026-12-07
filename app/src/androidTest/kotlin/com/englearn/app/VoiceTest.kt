@@ -1,9 +1,11 @@
 package com.englearn.app
 
 import androidx.test.platform.app.InstrumentationRegistry
+import com.englearn.app.speech.AndroidListener
 import com.englearn.app.speech.AndroidSpeaker
 import com.englearn.app.speech.VoiceStatus
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class VoiceTest {
@@ -18,5 +20,11 @@ class VoiceTest {
         val status = speaker.status
         instrumentation.runOnMainSync { speaker.shutdown() }
         assertEquals(VoiceStatus.READY, status)
+    }
+
+    /** Only that a recognizer is installed. How well it hears needs a person. */
+    @Test
+    fun thePhoneHasASpeechRecognizer() {
+        assertTrue(AndroidListener(InstrumentationRegistry.getInstrumentation().targetContext).isAvailable)
     }
 }
